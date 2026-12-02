@@ -1,0 +1,586 @@
+{
+  "runId": "20261202154544-cbbbb908",
+  "tool": "taskflow-public-evaluator",
+  "toolVersion": "1.1.0",
+  "provisional": true,
+  "mode": "full",
+  "focus": [],
+  "team": {
+    "teamId": "team15",
+    "teamIdSource": ".env",
+    "variantId": "V00-SHARED",
+    "packageId": "shared-V00-SHARED-00348947"
+  },
+  "startedAt": "2026-12-02T10:15:44.637Z",
+  "finishedAt": "2026-12-02T10:16:07.223Z",
+  "durationMs": 22586,
+  "environment": {
+    "platform": "win32",
+    "node": "v26.14.0",
+    "hostHash": "45e8cde4b4ca"
+  },
+  "integrity": {
+    "available": true,
+    "ok": true,
+    "modified": [],
+    "added": [],
+    "removed": []
+  },
+  "audit": {
+    "findings": [],
+    "previousRuns": 6
+  },
+  "score": {
+    "total": 40,
+    "max": 100,
+    "issuePoints": 40,
+    "issues": [
+      {
+        "id": "ISSUE-01",
+        "title": "Authentication and session handling",
+        "difficulty": "very easy",
+        "points": 5,
+        "awarded": 5,
+        "passed": 2,
+        "total": 2,
+        "missing": 0,
+        "status": "PASS"
+      },
+      {
+        "id": "ISSUE-02",
+        "title": "Task creation and persistence",
+        "difficulty": "very easy",
+        "points": 5,
+        "awarded": 5,
+        "passed": 1,
+        "total": 1,
+        "missing": 0,
+        "status": "PASS"
+      },
+      {
+        "id": "ISSUE-03",
+        "title": "Combined task filtering",
+        "difficulty": "very easy",
+        "points": 8,
+        "awarded": 0,
+        "passed": 1,
+        "total": 2,
+        "missing": 0,
+        "status": "PARTIAL"
+      },
+      {
+        "id": "ISSUE-04",
+        "title": "Project role-based access control",
+        "difficulty": "very easy",
+        "points": 10,
+        "awarded": 10,
+        "passed": 2,
+        "total": 2,
+        "missing": 0,
+        "status": "PASS"
+      },
+      {
+        "id": "ISSUE-05",
+        "title": "Membership validation for task assignment",
+        "difficulty": "easy",
+        "points": 10,
+        "awarded": 10,
+        "passed": 2,
+        "total": 2,
+        "missing": 0,
+        "status": "PASS"
+      },
+      {
+        "id": "ISSUE-06",
+        "title": "Pagination consistency",
+        "difficulty": "easy",
+        "points": 10,
+        "awarded": 10,
+        "passed": 1,
+        "total": 1,
+        "missing": 0,
+        "status": "PASS"
+      },
+      {
+        "id": "ISSUE-07",
+        "title": "Dashboard analytics",
+        "difficulty": "medium",
+        "points": 12,
+        "awarded": 0,
+        "passed": 0,
+        "total": 2,
+        "missing": 0,
+        "status": "FAIL"
+      },
+      {
+        "id": "ISSUE-08",
+        "title": "Concurrent task updates",
+        "difficulty": "medium",
+        "points": 12,
+        "awarded": 0,
+        "passed": 0,
+        "total": 1,
+        "missing": 0,
+        "status": "FAIL"
+      },
+      {
+        "id": "ISSUE-09",
+        "title": "Activity history attribution",
+        "difficulty": "hard",
+        "points": 13,
+        "awarded": 0,
+        "passed": 0,
+        "total": 1,
+        "missing": 0,
+        "status": "FAIL"
+      },
+      {
+        "id": "ISSUE-10",
+        "title": "Cross-project and cross-user data isolation",
+        "difficulty": "hard",
+        "points": 15,
+        "awarded": 0,
+        "passed": 0,
+        "total": 1,
+        "missing": 0,
+        "status": "FAIL"
+      }
+    ],
+    "regression": {
+      "passed": 21,
+      "total": 21,
+      "failures": 0,
+      "penalty": 0
+    },
+    "ungrouped": 0
+  },
+  "tests": [
+    {
+      "id": 1,
+      "suite": "server",
+      "file": "evaluation/checks/server/core.test.js",
+      "group": "CORE",
+      "title": "health endpoint responds",
+      "name": "[CORE] Platform regression health endpoint responds",
+      "status": "passed",
+      "durationMs": 32
+    },
+    {
+      "id": 2,
+      "suite": "server",
+      "file": "evaluation/checks/server/core.test.js",
+      "group": "CORE",
+      "title": "registration returns a token and a safe user object",
+      "name": "[CORE] Platform regression registration returns a token and a safe user object",
+      "status": "passed",
+      "durationMs": 71
+    },
+    {
+      "id": 3,
+      "suite": "server",
+      "file": "evaluation/checks/server/core.test.js",
+      "group": "CORE",
+      "title": "registration validates input",
+      "name": "[CORE] Platform regression registration validates input",
+      "status": "passed",
+      "durationMs": 9
+    },
+    {
+      "id": 4,
+      "suite": "server",
+      "file": "evaluation/checks/server/core.test.js",
+      "group": "CORE",
+      "title": "login rejects bad credentials with a generic message and accepts good ones",
+      "name": "[CORE] Platform regression login rejects bad credentials with a generic message and accepts good ones",
+      "status": "passed",
+      "durationMs": 39
+    },
+    {
+      "id": 5,
+      "suite": "server",
+      "file": "evaluation/checks/server/core.test.js",
+      "group": "CORE",
+      "title": "protected routes require a valid bearer token",
+      "name": "[CORE] Platform regression protected routes require a valid bearer token",
+      "status": "passed",
+      "durationMs": 10
+    },
+    {
+      "id": 6,
+      "suite": "server",
+      "file": "evaluation/checks/server/core.test.js",
+      "group": "CORE",
+      "title": "profile can be updated without touching protected fields",
+      "name": "[CORE] Platform regression profile can be updated without touching protected fields",
+      "status": "passed",
+      "durationMs": 25
+    },
+    {
+      "id": 7,
+      "suite": "server",
+      "file": "evaluation/checks/server/core.test.js",
+      "group": "CORE",
+      "title": "creating a project makes the creator its admin and lists only my projects",
+      "name": "[CORE] Platform regression creating a project makes the creator its admin and lists only my projects",
+      "status": "passed",
+      "durationMs": 70
+    },
+    {
+      "id": 8,
+      "suite": "server",
+      "file": "evaluation/checks/server/core.test.js",
+      "group": "CORE",
+      "title": "non-members cannot see a project",
+      "name": "[CORE] Platform regression non-members cannot see a project",
+      "status": "passed",
+      "durationMs": 40
+    },
+    {
+      "id": 9,
+      "suite": "server",
+      "file": "evaluation/checks/server/core.test.js",
+      "group": "CORE",
+      "title": "admins can add members by email",
+      "name": "[CORE] Platform regression admins can add members by email",
+      "status": "passed",
+      "durationMs": 72
+    },
+    {
+      "id": 10,
+      "suite": "server",
+      "file": "evaluation/checks/server/core.test.js",
+      "group": "CORE",
+      "title": "a task can be fetched through its own project only",
+      "name": "[CORE] Platform regression a task can be fetched through its own project only",
+      "status": "passed",
+      "durationMs": 47
+    },
+    {
+      "id": 11,
+      "suite": "server",
+      "file": "evaluation/checks/server/core.test.js",
+      "group": "CORE",
+      "title": "task list returns assigned tasks newest first with pagination metadata",
+      "name": "[CORE] Platform regression task list returns assigned tasks newest first with pagination metadata",
+      "status": "passed",
+      "durationMs": 36
+    },
+    {
+      "id": 12,
+      "suite": "server",
+      "file": "evaluation/checks/server/core.test.js",
+      "group": "CORE",
+      "title": "task input is validated",
+      "name": "[CORE] Platform regression task input is validated",
+      "status": "passed",
+      "durationMs": 31
+    },
+    {
+      "id": 13,
+      "suite": "server",
+      "file": "evaluation/checks/server/core.test.js",
+      "group": "CORE",
+      "title": "a task update with the current version succeeds and bumps the version",
+      "name": "[CORE] Platform regression a task update with the current version succeeds and bumps the version",
+      "status": "passed",
+      "durationMs": 37
+    },
+    {
+      "id": 14,
+      "suite": "server",
+      "file": "evaluation/checks/server/core.test.js",
+      "group": "CORE",
+      "title": "activity feed is available to members",
+      "name": "[CORE] Platform regression activity feed is available to members",
+      "status": "passed",
+      "durationMs": 43
+    },
+    {
+      "id": 15,
+      "suite": "server",
+      "file": "evaluation/checks/server/core.test.js",
+      "group": "CORE",
+      "title": "dashboard endpoint returns the documented shape",
+      "name": "[CORE] Platform regression dashboard endpoint returns the documented shape",
+      "status": "passed",
+      "durationMs": 45
+    },
+    {
+      "id": 16,
+      "suite": "server",
+      "file": "evaluation/checks/server/core.test.js",
+      "group": "CORE",
+      "title": "my tasks lists tasks assigned to me",
+      "name": "[CORE] Platform regression my tasks lists tasks assigned to me",
+      "status": "passed",
+      "durationMs": 56
+    },
+    {
+      "id": 17,
+      "suite": "server",
+      "file": "evaluation/checks/server/issue-07.dashboard.test.js",
+      "group": "ISSUE-07",
+      "title": "summary counts reflect the project tasks",
+      "name": "[ISSUE-07] Dashboard analytics summary counts reflect the project tasks",
+      "status": "failed",
+      "durationMs": 80,
+      "failure": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 3\nReceived: 0\n    at Object.<anonymous> (C:\\Users\\Priyanshu\\taskflow-debug-challenge\\evaluation\\checks\\server\\issue-07.dashboard.test.js:16:27)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)",
+      "explanation": {
+        "location": "evaluation/checks/server/issue-07.dashboard.test.js:16",
+        "check": "expect(summary.total).toBe(3);",
+        "details": [
+          "Expected: 3",
+          "Received: 0"
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "suite": "server",
+      "file": "evaluation/checks/server/issue-07.dashboard.test.js",
+      "group": "ISSUE-07",
+      "title": "the 7-day completion trend counts recently completed tasks",
+      "name": "[ISSUE-07] Dashboard analytics the 7-day completion trend counts recently completed tasks",
+      "status": "failed",
+      "durationMs": 26,
+      "failure": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 1\nReceived: 0\n    at Object.<anonymous> (C:\\Users\\Priyanshu\\taskflow-debug-challenge\\evaluation\\checks\\server\\issue-07.dashboard.test.js:33:25)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)",
+      "explanation": {
+        "location": "evaluation/checks/server/issue-07.dashboard.test.js:33",
+        "check": "expect(entry.count).toBe(1);",
+        "details": [
+          "Expected: 1",
+          "Received: 0"
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "suite": "server",
+      "file": "evaluation/checks/server/issue-03.filtering.test.js",
+      "group": "ISSUE-03",
+      "title": "status + priority filters return only tasks matching both",
+      "name": "[ISSUE-03] Combined task filtering status + priority filters return only tasks matching both",
+      "status": "failed",
+      "durationMs": 74,
+      "failure": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 0\n+ Received  + 2\n\n  Array [\n+   \"done-high\",\n+   \"todo-low\",\n    \"todo-high\",\n  ]\n    at Object.<anonymous> (C:\\Users\\Priyanshu\\taskflow-debug-challenge\\evaluation\\checks\\server\\issue-03.filtering.test.js:22:47)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)",
+      "explanation": {
+        "location": "evaluation/checks/server/issue-03.filtering.test.js:22",
+        "check": "expect(res.body.data.map((t) => t.title)).toEqual(['todo-high']);",
+        "details": [
+          "- Expected  - 0",
+          "+ Received  + 2",
+          "  Array [",
+          "+   \"done-high\",",
+          "+   \"todo-low\",",
+          "    \"todo-high\",",
+          "  ]"
+        ]
+      }
+    },
+    {
+      "id": 20,
+      "suite": "server",
+      "file": "evaluation/checks/server/issue-09.activity.test.js",
+      "group": "ISSUE-09",
+      "title": "the person who edits a task is recorded as the actor, with the change",
+      "name": "[ISSUE-09] Activity history attribution the person who edits a task is recorded as the actor, with the change",
+      "status": "failed",
+      "durationMs": 95,
+      "failure": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"6b0fefd9a63eb019ba0f74a1\"\nReceived: \"6b0fefd9a63eb019ba0f749d\"\n    at Object.<anonymous> (C:\\Users\\Priyanshu\\taskflow-debug-challenge\\evaluation\\checks\\server\\issue-09.activity.test.js:22:28)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)",
+      "explanation": {
+        "location": "evaluation/checks/server/issue-09.activity.test.js:22",
+        "check": "expect(entry.actor.id).toBe(member.id);",
+        "details": [
+          "Expected: \"6b0fefd9a63eb019ba0f74a1\"",
+          "Received: \"6b0fefd9a63eb019ba0f749d\""
+        ]
+      }
+    },
+    {
+      "id": 21,
+      "suite": "server",
+      "file": "evaluation/checks/server/issue-08.concurrency.test.js",
+      "group": "ISSUE-08",
+      "title": "of several simultaneous edits based on the same version, only one wins",
+      "name": "[ISSUE-08] Concurrent task updates of several simultaneous edits based on the same version, only one wins",
+      "status": "failed",
+      "durationMs": 107,
+      "failure": "Error: expect(received).toHaveLength(expected)\n\nExpected length: 1\nReceived length: 4\nReceived array:  [200, 200, 200, 200]\n    at Object.<anonymous> (C:\\Users\\Priyanshu\\taskflow-debug-challenge\\evaluation\\checks\\server\\issue-08.concurrency.test.js:21:47)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)",
+      "explanation": {
+        "location": "evaluation/checks/server/issue-08.concurrency.test.js:21",
+        "check": "expect(statuses.filter((s) => s === 200)).toHaveLength(1);",
+        "details": [
+          "Expected length: 1",
+          "Received length: 4",
+          "Received array:  [200, 200, 200, 200]"
+        ]
+      }
+    },
+    {
+      "id": 22,
+      "suite": "server",
+      "file": "evaluation/checks/server/issue-10.isolation.test.js",
+      "group": "ISSUE-10",
+      "title": "a task from another project cannot be modified through my project URL",
+      "name": "[ISSUE-10] Cross-project and cross-user data isolation a task from another project cannot be modified through my project URL",
+      "status": "failed",
+      "durationMs": 95,
+      "failure": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 404\nReceived: 200\n    at Object.<anonymous> (C:\\Users\\Priyanshu\\taskflow-debug-challenge\\evaluation\\checks\\server\\issue-10.isolation.test.js:18:24)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)",
+      "explanation": {
+        "location": "evaluation/checks/server/issue-10.isolation.test.js:18",
+        "check": "expect(res.status).toBe(404);",
+        "details": [
+          "Expected: 404",
+          "Received: 200"
+        ]
+      }
+    },
+    {
+      "id": 23,
+      "suite": "server",
+      "file": "evaluation/checks/server/issue-04.rbac.test.js",
+      "group": "ISSUE-04",
+      "title": "a regular member cannot delete a task",
+      "name": "[ISSUE-04] Project role-based access control a regular member cannot delete a task",
+      "status": "passed",
+      "durationMs": 102
+    },
+    {
+      "id": 24,
+      "suite": "server",
+      "file": "evaluation/checks/server/issue-04.rbac.test.js",
+      "group": "ISSUE-04",
+      "title": "an admin can delete a task",
+      "name": "[ISSUE-04] Project role-based access control an admin can delete a task",
+      "status": "passed",
+      "durationMs": 47
+    },
+    {
+      "id": 25,
+      "suite": "server",
+      "file": "evaluation/checks/server/issue-05.assignment.test.js",
+      "group": "ISSUE-05",
+      "title": "a task cannot be reassigned to someone outside the project",
+      "name": "[ISSUE-05] Membership validation for task assignment a task cannot be reassigned to someone outside the project",
+      "status": "passed",
+      "durationMs": 91
+    },
+    {
+      "id": 26,
+      "suite": "server",
+      "file": "evaluation/checks/server/issue-05.assignment.test.js",
+      "group": "ISSUE-05",
+      "title": "creating a task for a non-member is rejected",
+      "name": "[ISSUE-05] Membership validation for task assignment creating a task for a non-member is rejected",
+      "status": "passed",
+      "durationMs": 34
+    },
+    {
+      "id": 27,
+      "suite": "server",
+      "file": "evaluation/checks/server/issue-02.task-create.test.js",
+      "group": "ISSUE-02",
+      "title": "a created task can be read back with the values that were submitted",
+      "name": "[ISSUE-02] Task creation and persistence a created task can be read back with the values that were submitted",
+      "status": "passed",
+      "durationMs": 100
+    },
+    {
+      "id": 28,
+      "suite": "server",
+      "file": "evaluation/checks/server/issue-06.pagination.test.js",
+      "group": "ISSUE-06",
+      "title": "walking every page returns each task exactly once",
+      "name": "[ISSUE-06] Pagination consistency walking every page returns each task exactly once",
+      "status": "passed",
+      "durationMs": 136
+    },
+    {
+      "id": 29,
+      "suite": "server",
+      "file": "evaluation/checks/server/issue-01.session.test.js",
+      "group": "ISSUE-01",
+      "title": "a token stops working after the user signs out",
+      "name": "[ISSUE-01] Authentication and session handling a token stops working after the user signs out",
+      "status": "passed",
+      "durationMs": 86
+    },
+    {
+      "id": 30,
+      "suite": "server",
+      "file": "evaluation/checks/server/issue-01.session.test.js",
+      "group": "ISSUE-01",
+      "title": "an expired token is rejected",
+      "name": "[ISSUE-01] Authentication and session handling an expired token is rejected",
+      "status": "passed",
+      "durationMs": 28
+    },
+    {
+      "id": 31,
+      "suite": "client",
+      "file": "evaluation/checks/client/core.client.test.jsx",
+      "group": "CORE",
+      "title": "pagination shows the range and moves between pages",
+      "name": "[CORE] Client regression pagination shows the range and moves between pages",
+      "status": "passed",
+      "durationMs": 67
+    },
+    {
+      "id": 32,
+      "suite": "client",
+      "file": "evaluation/checks/client/core.client.test.jsx",
+      "group": "CORE",
+      "title": "pagination is hidden when there is a single page",
+      "name": "[CORE] Client regression pagination is hidden when there is a single page",
+      "status": "passed",
+      "durationMs": 2
+    },
+    {
+      "id": 33,
+      "suite": "client",
+      "file": "evaluation/checks/client/core.client.test.jsx",
+      "group": "CORE",
+      "title": "task filters report changes",
+      "name": "[CORE] Client regression task filters report changes",
+      "status": "passed",
+      "durationMs": 15
+    },
+    {
+      "id": 34,
+      "suite": "client",
+      "file": "evaluation/checks/client/core.client.test.jsx",
+      "group": "CORE",
+      "title": "a single filter is encoded in the query string",
+      "name": "[CORE] Client regression a single filter is encoded in the query string",
+      "status": "passed",
+      "durationMs": 3
+    },
+    {
+      "id": 35,
+      "suite": "client",
+      "file": "evaluation/checks/client/core.client.test.jsx",
+      "group": "CORE",
+      "title": "activity entries are described with the actor name",
+      "name": "[CORE] Client regression activity entries are described with the actor name",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "id": 36,
+      "suite": "client",
+      "file": "evaluation/checks/client/issue-03.client.test.jsx",
+      "group": "ISSUE-03",
+      "title": "the task list request carries every selected filter",
+      "name": "[ISSUE-03] Combined task filtering the task list request carries every selected filter",
+      "status": "passed",
+      "durationMs": 1
+    }
+  ],
+  "suiteErrors": [],
+  "scoreCard": {
+    "firstRunAt": "2026-12-02T09:37:36.153Z"
+  },
+  "collector": {
+    "attempted": false
+  }
+}

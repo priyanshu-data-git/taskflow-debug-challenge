@@ -31,7 +31,7 @@ const createTask = asyncHandler(async (req, res) => {
     completedAt: data.status === 'done' ? new Date() : null,
   });
   await task.validate();
-
+  await task.save();
   await recordActivity({ ...taskActivityContext(task), actor: req.user._id, action: 'task.created' });
   await populateTask(task);
   res.status(201).json({ task: toTaskDTO(task) });

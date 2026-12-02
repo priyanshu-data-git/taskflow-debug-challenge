@@ -1,0 +1,14 @@
+TaskFlow Evaluation - PROVISIONAL LOCAL RESULT (focused run: ISSUE-02)
+========================================================================
+Run ID        : 20261202152028-c8f230eb
+Team          : team15 (variant V00-SHARED)
+Started       : 2026-12-02T09:50:28.881Z
+Finished      : 2026-12-02T09:50:34.990Z (6.1s)
+Integrity     : evaluation files unmodified
+
+ISSUE-02  Task creation and persistence                PASS     1/1  5/5
+   [PASS] a created task can be read back with the values that were submitted (155 ms)
+------------------------------------------------------------------------
+Focused run - no total score. Run `npm run evaluate` for the full provisional score.
+
+This score is provisional. Official results come only from the organizers' hidden evaluation.

@@ -1,0 +1,23 @@
+TaskFlow Evaluation - PROVISIONAL LOCAL RESULT (focused run: ISSUE-07)
+========================================================================
+Run ID        : 20261202154922-e28dd071
+Team          : team15 (variant V00-SHARED)
+Started       : 2026-12-02T10:19:22.432Z
+Finished      : 2026-12-02T10:19:29.033Z (6.6s)
+Integrity     : evaluation files unmodified
+
+ISSUE-07  Dashboard analytics                          FAIL     0/2  0/12
+   [FAIL] summary counts reflect the project tasks (170 ms)
+          Check: expect(summary.total).toBe(3);
+          Expected: 3
+          Received: 0
+          Test:  evaluation/checks/server/issue-07.dashboard.test.js:16
+   [FAIL] the 7-day completion trend counts recently completed tasks (41 ms)
+          Check: expect(entry.count).toBe(1);
+          Expected: 1
+          Received: 0
+          Test:  evaluation/checks/server/issue-07.dashboard.test.js:33
+------------------------------------------------------------------------
+Focused run - no total score. Run `npm run evaluate` for the full provisional score.
+
+This score is provisional. Official results come only from the organizers' hidden evaluation.

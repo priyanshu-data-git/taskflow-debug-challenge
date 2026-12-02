@@ -1,3 +1,4 @@
+
 const mongoose = require('mongoose');
 const config = require('../config/env');
 const { Task, User } = require('../models');
@@ -130,7 +131,12 @@ async function listTasks(project, query, currentUserId) {
           pipeline: [{ $project: { name: 1, email: 1, avatarColor: 1 } }],
         },
       },
-      { $unwind: '$assignee' },
+      {
+        $unwind: {
+          path: '$assignee',
+          preserveNullAndEmptyArrays: true,
+        },
+      },
       {
         $lookup: {
           from: 'users',
@@ -140,11 +146,17 @@ async function listTasks(project, query, currentUserId) {
           pipeline: [{ $project: { name: 1, email: 1, avatarColor: 1 } }],
         },
       },
-      { $unwind: { path: '$reporter', preserveNullAndEmptyArrays: true } },
+      {
+        $unwind: {
+          path: '$reporter',
+          preserveNullAndEmptyArrays: true,
+        },
+      },
     ]),
   ]);
 
-  const totalPages = Math.floor(total / limit);
+  const totalPages = Math.ceil(total / limit);
+
   return {
     data: rows.map(toTaskDTO),
     pagination: {
@@ -183,7 +195,7 @@ async function ensureUserExists(userId) {
   if (userId === undefined || userId === null || userId === '') return;
   const exists = await User.exists({ _id: userId });
   if (!exists) throw badRequest('Assignee not found', [{ field: 'assignee', message: 'User does not exist' }]);
-}
+  }
 
 function normaliseTaskInput(input) {
   const data = { ...input };
@@ -212,21 +224,32 @@ function applyStatusTransition(updates, currentStatus) {
  * Update a task with optimistic concurrency control.
  * The client must send the `version` it last read; a mismatch yields 409.
  */
+
 async function updateTask({ project, taskId, actor, body }) {
   const task = await findTask(taskId);
   const { version } = body;
 
   if (!Number.isInteger(version)) {
-    throw badRequest('version is required', [{ field: 'version', message: 'Send the version you last read' }]);
+    throw badRequest('version is required', [
+      { field: 'version', message: 'Send the version you last read' },
+    ]);
   }
+
   if (version !== task.version) {
-    throw conflict('This task was changed by someone else. Reload it and try again.', 'VERSION_CONFLICT', {
-      currentVersion: task.version,
-    });
+    throw conflict(
+      'This task was changed by someone else. Reload it and try again.',
+      'VERSION_CONFLICT',
+      { currentVersion: task.version }
+    );
   }
 
   let updates = normaliseTaskInput(pick(body, UPDATABLE_FIELDS));
-  if ('assignee' in updates) await ensureUserExists(updates.assignee);
+
+  if ('assignee' in updates) {
+    await ensureUserExists(updates.assignee);
+    validateAssignee(project, updates.assignee);
+  }
+
   updates = applyStatusTransition(updates, task.status);
 
   const before = task;
@@ -234,7 +257,12 @@ async function updateTask({ project, taskId, actor, body }) {
   task.version += 1;
   await task.save();
 
-  const changes = diffFields(before, task, Object.keys(updates).filter((f) => f !== 'completedAt'));
+  const changes = diffFields(
+    before,
+    task,
+    Object.keys(updates).filter((f) => f !== 'completedAt')
+  );
+
   await recordActivity({
     actor: actor._id,
     action: 'task.updated',

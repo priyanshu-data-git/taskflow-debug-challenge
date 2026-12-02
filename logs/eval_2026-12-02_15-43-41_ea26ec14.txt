@@ -1,0 +1,14 @@
+TaskFlow Evaluation - PROVISIONAL LOCAL RESULT (focused run: ISSUE-06)
+========================================================================
+Run ID        : 20261202154341-ea26ec14
+Team          : team15 (variant V00-SHARED)
+Started       : 2026-12-02T10:13:41.293Z
+Finished      : 2026-12-02T10:13:46.713Z (5.4s)
+Integrity     : evaluation files unmodified
+
+ISSUE-06  Pagination consistency                       PASS     1/1  10/10
+   [PASS] walking every page returns each task exactly once (179 ms)
+------------------------------------------------------------------------
+Focused run - no total score. Run `npm run evaluate` for the full provisional score.
+
+This score is provisional. Official results come only from the organizers' hidden evaluation.

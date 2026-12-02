@@ -30,7 +30,7 @@ const authenticate = asyncHandler(async (req, _res, next) => {
   if (!user) throw unauthorized('Account no longer exists');
 
   // Tokens issued before a logout / password change are revoked
-  if (payload.tv && payload.tv !== user.tokenVersion) {
+if (payload.tv !== undefined && payload.tv !== user.tokenVersion) {
     throw unauthorized('Session has been revoked');
   }
 

@@ -1,0 +1,197 @@
+{
+  "runId": "20261202152656-8f8aaf2c",
+  "tool": "taskflow-public-evaluator",
+  "toolVersion": "1.1.0",
+  "provisional": true,
+  "mode": "focused",
+  "focus": [
+    "ISSUE-04"
+  ],
+  "team": {
+    "teamId": "team15",
+    "teamIdSource": ".env",
+    "variantId": "V00-SHARED",
+    "packageId": "shared-V00-SHARED-00348947"
+  },
+  "startedAt": "2026-12-02T09:56:56.122Z",
+  "finishedAt": "2026-12-02T09:56:59.513Z",
+  "durationMs": 3391,
+  "environment": {
+    "platform": "win32",
+    "node": "v26.14.0",
+    "hostHash": "45e8cde4b4ca"
+  },
+  "integrity": {
+    "available": true,
+    "ok": true,
+    "modified": [],
+    "added": [],
+    "removed": []
+  },
+  "audit": {
+    "findings": [],
+    "previousRuns": 2
+  },
+  "score": {
+    "total": 0,
+    "max": 100,
+    "issuePoints": 0,
+    "issues": [
+      {
+        "id": "ISSUE-01",
+        "title": "Authentication and session handling",
+        "difficulty": "very easy",
+        "points": 5,
+        "awarded": 0,
+        "passed": 0,
+        "total": 2,
+        "missing": 2,
+        "status": "FAIL"
+      },
+      {
+        "id": "ISSUE-02",
+        "title": "Task creation and persistence",
+        "difficulty": "very easy",
+        "points": 5,
+        "awarded": 0,
+        "passed": 0,
+        "total": 1,
+        "missing": 1,
+        "status": "FAIL"
+      },
+      {
+        "id": "ISSUE-03",
+        "title": "Combined task filtering",
+        "difficulty": "very easy",
+        "points": 8,
+        "awarded": 0,
+        "passed": 0,
+        "total": 2,
+        "missing": 2,
+        "status": "FAIL"
+      },
+      {
+        "id": "ISSUE-04",
+        "title": "Project role-based access control",
+        "difficulty": "very easy",
+        "points": 10,
+        "awarded": 0,
+        "passed": 1,
+        "total": 2,
+        "missing": 0,
+        "status": "PARTIAL"
+      },
+      {
+        "id": "ISSUE-05",
+        "title": "Membership validation for task assignment",
+        "difficulty": "easy",
+        "points": 10,
+        "awarded": 0,
+        "passed": 0,
+        "total": 2,
+        "missing": 2,
+        "status": "FAIL"
+      },
+      {
+        "id": "ISSUE-06",
+        "title": "Pagination consistency",
+        "difficulty": "easy",
+        "points": 10,
+        "awarded": 0,
+        "passed": 0,
+        "total": 1,
+        "missing": 1,
+        "status": "FAIL"
+      },
+      {
+        "id": "ISSUE-07",
+        "title": "Dashboard analytics",
+        "difficulty": "medium",
+        "points": 12,
+        "awarded": 0,
+        "passed": 0,
+        "total": 2,
+        "missing": 2,
+        "status": "FAIL"
+      },
+      {
+        "id": "ISSUE-08",
+        "title": "Concurrent task updates",
+        "difficulty": "medium",
+        "points": 12,
+        "awarded": 0,
+        "passed": 0,
+        "total": 1,
+        "missing": 1,
+        "status": "FAIL"
+      },
+      {
+        "id": "ISSUE-09",
+        "title": "Activity history attribution",
+        "difficulty": "hard",
+        "points": 13,
+        "awarded": 0,
+        "passed": 0,
+        "total": 1,
+        "missing": 1,
+        "status": "FAIL"
+      },
+      {
+        "id": "ISSUE-10",
+        "title": "Cross-project and cross-user data isolation",
+        "difficulty": "hard",
+        "points": 15,
+        "awarded": 0,
+        "passed": 0,
+        "total": 1,
+        "missing": 1,
+        "status": "FAIL"
+      }
+    ],
+    "regression": {
+      "passed": 0,
+      "total": 21,
+      "failures": 21,
+      "penalty": 20
+    },
+    "ungrouped": 0
+  },
+  "tests": [
+    {
+      "id": 1,
+      "suite": "server",
+      "file": "evaluation/checks/server/issue-04.rbac.test.js",
+      "group": "ISSUE-04",
+      "title": "a regular member cannot delete a task",
+      "name": "[ISSUE-04] Project role-based access control a regular member cannot delete a task",
+      "status": "failed",
+      "durationMs": 82,
+      "failure": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 403\nReceived: 204\n    at Object.<anonymous> (C:\\Users\\Priyanshu\\taskflow-debug-challenge\\evaluation\\checks\\server\\issue-04.rbac.test.js:13:24)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)",
+      "explanation": {
+        "location": "evaluation/checks/server/issue-04.rbac.test.js:13",
+        "check": "expect(res.status).toBe(403);",
+        "details": [
+          "Expected: 403",
+          "Received: 204"
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "suite": "server",
+      "file": "evaluation/checks/server/issue-04.rbac.test.js",
+      "group": "ISSUE-04",
+      "title": "an admin can delete a task",
+      "name": "[ISSUE-04] Project role-based access control an admin can delete a task",
+      "status": "passed",
+      "durationMs": 19
+    }
+  ],
+  "suiteErrors": [],
+  "scoreCard": {
+    "firstRunAt": "2026-12-02T09:37:36.153Z"
+  },
+  "collector": {
+    "attempted": false
+  }
+}

@@ -1,0 +1,72 @@
+TaskFlow Evaluation - PROVISIONAL LOCAL RESULT
+========================================================================
+Run ID        : 20261202155510-92185281
+Team          : team15 (variant V00-SHARED)
+Started       : 2026-12-02T10:25:10.793Z
+Finished      : 2026-12-02T10:25:30.960Z (20.2s)
+Integrity     : evaluation files unmodified
+
+ISSUE-01  Authentication and session handling          PASS     2/2  5/5
+   [PASS] a token stops working after the user signs out (75 ms)
+   [PASS] an expired token is rejected (19 ms)
+ISSUE-02  Task creation and persistence                PASS     1/1  5/5
+   [PASS] a created task can be read back with the values that were submitted (94 ms)
+ISSUE-03  Combined task filtering                      PARTIAL  1/2  0/8
+   [FAIL] status + priority filters return only tasks matching both (135 ms)
+          Check: expect(res.body.data.map((t) => t.title)).toEqual(['todo-high']);
+          - Expected  - 0
+          + Received  + 2
+          Array [
+          +   "done-high",
+          +   "todo-low",
+          "todo-high",
+          ]
+          Test:  evaluation/checks/server/issue-03.filtering.test.js:22
+   [PASS] the task list request carries every selected filter (1 ms)
+ISSUE-04  Project role-based access control            PASS     2/2  10/10
+   [PASS] a regular member cannot delete a task (71 ms)
+   [PASS] an admin can delete a task (41 ms)
+ISSUE-05  Membership validation for task assignment    PASS     2/2  10/10
+   [PASS] a task cannot be reassigned to someone outside the project (72 ms)
+   [PASS] creating a task for a non-member is rejected (41 ms)
+ISSUE-06  Pagination consistency                       PASS     1/1  10/10
+   [PASS] walking every page returns each task exactly once (111 ms)
+ISSUE-07  Dashboard analytics                          PASS     2/2  12/12
+   [PASS] summary counts reflect the project tasks (65 ms)
+   [PASS] the 7-day completion trend counts recently completed tasks (33 ms)
+ISSUE-08  Concurrent task updates                      FAIL     0/1  0/12
+   [FAIL] of several simultaneous edits based on the same version, only one wins (198 ms)
+          Check: expect(statuses.filter((s) => s === 200)).toHaveLength(1);
+          Expected length: 1
+          Received length: 4
+          Received array:  [200, 200, 200, 200]
+          Test:  evaluation/checks/server/issue-08.concurrency.test.js:21
+ISSUE-09  Activity history attribution                 FAIL     0/1  0/13
+   [FAIL] the person who edits a task is recorded as the actor, with the change (95 ms)
+          Check: expect(entry.actor.id).toBe(member.id);
+          Expected: "6b0ff20b7f5222f06b6f4e11"
+          Received: "6b0ff20b7f5222f06b6f4e0d"
+          Test:  evaluation/checks/server/issue-09.activity.test.js:22
+ISSUE-10  Cross-project and cross-user data isolation  FAIL     0/1  0/15
+   [FAIL] a task from another project cannot be modified through my project URL (69 ms)
+          Check: expect(res.status).toBe(404);
+          Expected: 404
+          Received: 200
+          Test:  evaluation/checks/server/issue-10.isolation.test.js:18
+CORE      Core regression 21/21  penalty -0
+------------------------------------------------------------------------
+PROVISIONAL SCORE: 52 / 100
+
++------------------------------------------------------+
+|  SCORE CARD  -  show this screen to the coordinator  |
+|                                                      |
+|  Team           : team15                             |
+|  Score          : 52 / 100                           |
+|  Issues fixed   : 6 / 10  (01, 02, 04, 05, 06, 07)   |
+|  Core checks    : 21 / 21                            |
+|  Date and time  : 2/12/2026 3:55:30 pm               |
+|  Time since your first run : 48 min                  |
+|  Run ID         : 20261202155510-92185281            |
++------------------------------------------------------+
+
+This score is provisional. Official results come only from the organizers' hidden evaluation.
